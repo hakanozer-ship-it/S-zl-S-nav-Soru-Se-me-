@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sözlü Sınav Soru Seçici</title>
+<style>
+  body { font-family: Arial; text-align: center; margin-top: 50px; background: #f5f5f5; }
+  button { padding: 10px 20px; margin: 10px; font-size: 16px; border-radius: 10px; }
+  .question-box { margin-top: 30px; font-size: 18px; background: white; padding: 20px; border-radius: 15px; display: inline-block; min-width: 400px; }
+</style>
+</head>
+<body>
+
+<h2>🎓 Sözlü Sınav Soru Seçici</h2>
+<p>Her seferinde rastgele 3 farklı branştan 3 soru numarası seçilecektir.</p>
+<button onclick="getQuestions()">Soru Seti Oluştur</button>
+<div id="result" class="question-box"></div>
+
+<script>
+const questionCounts = {
+  "Alerji ve İmmünoloji": 1,
+  "Endokrinoloji": 3,
+  "Gastroenteroloji": 12,
+  "Genel Dahiliye": 3,
+  "Hematoloji": 5,
+  "Nefroloji": 6,
+  "Romatoloji": 7
+};
+
+function getRandomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function getQuestions() {
+  const branches = Object.keys(questionCounts);
+  // Rastgele 3 farklı branş seç
+  const selectedBranches = [];
+  while (selectedBranches.length < 3) {
+    const randomBranch = branches[getRandomInt(0, branches.length - 1)];
+    if (!selectedBranches.includes(randomBranch)) {
+      selectedBranches.push(randomBranch);
+    }
+  }
+
+  let output = '';
+  selectedBranches.forEach((branch, i) => {
+    const qNum = getRandomInt(1, questionCounts[branch]);
+    output += `Soru ${i + 1}: ${branch} - ${qNum}<br>`;
+  });
+
+  document.getElementById('result').innerHTML = output;
+}
+</script>
+
+</body>
+</html>
